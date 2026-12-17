@@ -65,6 +65,9 @@ services:
         condition: service_healthy
       kafka:
         condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+
 
   redis:
     image: redis:7-alpine
@@ -74,6 +77,16 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic book.read --partitions 3 --replication-factor 1
 
   kafka:
     image: apache/kafka:3.9.0
