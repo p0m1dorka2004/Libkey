@@ -1,0 +1,8 @@
+# служебные файлы MultiTool / IDE
+.gigatool/
+.idea/
+.vscode/
+
+# ОС
+Thumbs.db
+.DS_Store
