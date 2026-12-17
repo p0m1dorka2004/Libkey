@@ -1,0 +1,8 @@
+.git
+.idea/
+.vscode/
+bin/
+cover.out
+coverage*.out
+docs/slides.pdf
+docs/stepik-certificate.pdf
