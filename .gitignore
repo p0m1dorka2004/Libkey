@@ -1,4 +1,4 @@
-# служебные файлы MultiTool / IDE
+# служебные файлы MultiTool / IDE / нейрослоп
 .gigatool/
 .idea/
 .vscode/
@@ -6,3 +6,12 @@
 # ОС
 Thumbs.db
 .DS_Store
+
+# артефакты Go
+bin/
+_output/
+*.exe
+*.test
+cover.out
+coverage*.out
+.env

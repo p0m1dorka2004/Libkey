@@ -20,6 +20,23 @@ services:
       POSTGRES_PASSWORD: libkey
       POSTGRES_DB: library
     volumes: [pg-library-data:/var/lib/postgresql/data]
+  
+  library-service:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.library
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      HTTP_ADDR: ":8080"
+      PG_DSN: "postgres://libkey:libkey@postgres-library:5432/library?sslmode=disable"
+      SUBSCRIPTION_ADDR: "subscription-service:50051"
+      KAFKA_BROKER: "kafka:9092"
+      SWAGGER_PATH: "/app/docs/swagger.json"
+    depends_on:
+      postgres-library:
+        condition: service_healthy
 
   postgres-subscriptions:
     <<: *postgres

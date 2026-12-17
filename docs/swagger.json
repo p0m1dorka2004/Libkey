@@ -1,0 +1,95 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LibKey API",
+    "version": "1.0.0",
+    "description": "REST API сервиса цифровой библиотеки LibKey"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Проверка живости сервиса",
+        "responses": {
+          "200": { "description": "Сервис работает" }
+        }
+      }
+    },
+    "/api/v1/books/{id}": {
+      "get": {
+        "summary": "Получить книгу по id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Книга найдена" },
+          "400": { "description": "Неверный id" },
+          "404": { "description": "Книга не найдена" }
+        }
+      }
+    },
+    "/api/v1/subscriptions": {
+      "post": {
+        "summary": "Оформить подписку на категорию",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["user_id", "category_id", "days"],
+                "properties": {
+                  "user_id": { "type": "string" },
+                  "category_id": { "type": "string" },
+                  "days": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Подписка оформлена" },
+          "400": { "description": "Неверные данные" }
+        }
+      }
+    },
+    "/api/v1/books/{id}/read": {
+      "post": {
+        "summary": "Прочитать книгу",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          {
+            "name": "X-User-ID",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Книга выдана" },
+          "400": { "description": "Неверный запрос" },
+          "403": { "description": "Нет активной подписки" },
+          "404": { "description": "Книга не найдена" },
+          "503": { "description": "Сервис подписок недоступен" }
+        }
+      }
+    },
+    "/api/v1/stats/categories": {
+      "get": {
+        "summary": "Статистика прочтений по категориям",
+        "responses": {
+          "200": { "description": "Счётчики прочтений" }
+        }
+      }
+    }
+  }
+}
