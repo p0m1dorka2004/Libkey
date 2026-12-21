@@ -5,14 +5,19 @@ import (
 	"errors"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/pgconn"
 )
 
-type Repo struct {
-	pool *pgxpool.Pool
+type DBTX interface {
+	Exec(ctx context.Context, sql string, arguments ...any) (pgconn.CommandTag, error)
+	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
 }
 
-func NewRepo(pool *pgxpool.Pool) *Repo {
+type Repo struct {
+	pool DBTX
+}
+
+func NewRepo(pool DBTX) *Repo {
 	return &Repo{pool: pool}
 }
 

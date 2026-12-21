@@ -15,3 +15,4 @@ _output/
 cover.out
 coverage*.out
 .env
+.md

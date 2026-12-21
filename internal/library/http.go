@@ -45,7 +45,9 @@ func (h *Handler) Router() http.Handler {
 	r.Get("/swagger.json", h.swaggerJSON)
 
 	docs := httpSwagger.Handler(httpSwagger.URL("/swagger.json"))
-	r.Get("/docs", docs)
+	r.Get("/docs", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/docs/", http.StatusMovedPermanently)
+	})
 	r.Get("/docs/*", docs)
 
 	return r

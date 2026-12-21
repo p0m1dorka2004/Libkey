@@ -6,8 +6,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/segmentio/kafka-go"
 	"github.com/google/uuid"
+	"github.com/segmentio/kafka-go"
 )
 
 type BookReadEvent struct {
@@ -22,8 +22,13 @@ type EventPublisher interface {
 	PublishBookRead(event BookReadEvent)
 }
 
+type messageWriter interface {
+	WriteMessages(ctx context.Context, msgs ...kafka.Message) error
+	Close() error
+}
+
 type KafkaPublisher struct {
-	writer *kafka.Writer
+	writer messageWriter
 	log    *slog.Logger
 }
 
