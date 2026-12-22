@@ -173,10 +173,3 @@ Libkey/
 ├── go.mod, go.sum
 └── README.md
 ```
-
-## Ссылки
-
-- GitHub: https://github.com/p0m1dorka2004/Libkey
-- Swagger: `http://localhost:8080/docs` (файл `docs/swagger.json`)
-- Сертификат Stepik: `docs/stepik-certificate.pdf` (добавить перед сдачей)
-- Презентация: `docs/slides.pdf` (добавить перед сдачей)
